@@ -3,182 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Haidar Allam | Data Analyst Portfolio</title>
+    <title>Haidar Allam | Data Analyst</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <style>
         :root {
-            --primary: #0f172a; 
-            --accent: #2563eb; /* Royal Blue - Lebih korporat */
-            --secondary: #475569;
-            --bg-light: #f8fafc;
-            --white: #ffffff;
-            --shadow-card: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-sec: #475569;
+            --accent: #2563eb;
+            --border: #e2e8f0;
+            --nav-bg: rgba(255, 255, 255, 0.9);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        body { background-color: var(--bg-light); color: var(--primary); line-height: 1.6; }
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-sec: #94a3b8;
+            --accent: #3b82f6;
+            --border: #334155;
+            --nav-bg: rgba(15, 23, 42, 0.9);
+        }
 
-        /* NAV */
-        nav { background: rgba(255, 255, 255, 0.95); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #e2e8f0; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-weight: 700; font-size: 1.5rem; letter-spacing: -0.05em; }
-        .nav-links a { text-decoration: none; color: var(--secondary); margin-left: 2rem; font-weight: 500; font-size: 0.9rem; }
-        .nav-links a:hover { color: var(--accent); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; transition: background 0.3s, color 0.3s; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+        /* HEADER & CONTROLS */
+        nav { 
+            background: var(--nav-bg); 
+            backdrop-filter: blur(10px);
+            position: fixed; width: 100%; top: 0; z-index: 1000; 
+            border-bottom: 1px solid var(--border); padding: 1rem 5%; 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        
+        .controls { display: flex; gap: 1rem; align-items: center; }
+        .btn-control { background: none; border: 1px solid var(--border); color: var(--text); padding: 0.5rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+        .btn-control:hover { border-color: var(--accent); }
 
         /* HERO */
-        .hero { padding: 10rem 5% 5rem; max-width: 1200px; margin: 0 auto; }
-        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
-        .hero p { font-size: 1.25rem; color: var(--secondary); max-width: 600px; margin-bottom: 2rem; }
-        .btn { display: inline-block; background: var(--primary); color: white; padding: 1rem 2rem; border-radius: 6px; text-decoration: none; font-weight: 600; transition: 0.2s; }
-        .btn:hover { background: var(--accent); }
-
-        /* SECTIONS */
-        section { padding: 5rem 5%; max-width: 1200px; margin: 0 auto; }
-        .section-title { font-size: 1.8rem; margin-bottom: 3rem; font-weight: 700; letter-spacing: -0.02em; border-left: 4px solid var(--accent); padding-left: 1rem; }
-
-        /* SKILLS GRID */
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        .skill-card { background: white; padding: 2rem; border-radius: 8px; border: 1px solid #e2e8f0; }
-        .skill-card h3 { margin-bottom: 1.5rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
-        .skill-list li { list-style: none; margin-bottom: 0.8rem; display: flex; justify-content: space-between; color: var(--secondary); font-size: 0.95rem; }
-        .level-dot { height: 8px; width: 8px; background: var(--accent); border-radius: 50%; display: inline-block; }
+        .hero { padding: 10rem 5% 5rem; max-width: 1000px; margin: 0 auto; display: flex; align-items: center; gap: 4rem; }
+        .profile-img { width: 250px; height: 250px; border-radius: 24px; object-fit: cover; border: 4px solid var(--accent); flex-shrink: 0; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        
+        .hero-text h1 { font-size: 3rem; line-height: 1.1; margin-bottom: 1rem; }
+        .hero-text p { font-size: 1.1rem; color: var(--text-sec); margin-bottom: 1.5rem; }
 
         /* PROJECTS */
-        .project-card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 2.5rem; display: grid; grid-template-columns: 350px 1fr; overflow: hidden; }
-        .project-img { background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-weight: 600; border-right: 1px solid #e2e8f0; }
-        .project-content { padding: 2.5rem; }
-        .project-meta { font-size: 0.8rem; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; }
-        .project-title { font-size: 1.5rem; margin-bottom: 1rem; font-weight: 700; }
-        .project-desc { color: var(--secondary); margin-bottom: 1.5rem; font-size: 1rem; }
-        .tech-stack { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
-        .tech-tag { background: #f1f5f9; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; color: var(--secondary); border: 1px solid #e2e8f0; }
+        section { padding: 5rem 5%; max-width: 1000px; margin: 0 auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); padding: 2rem; border-radius: 12px; }
+        .card h3 { margin-bottom: 1rem; }
+        .tag { font-size: 0.75rem; background: var(--border); padding: 0.2rem 0.6rem; border-radius: 4px; margin-right: 0.5rem; }
 
-        /* FOOTER */
-        footer { border-top: 1px solid #e2e8f0; padding: 4rem 5%; text-align: center; margin-top: 4rem; }
-        
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .project-card { grid-template-columns: 1fr; }
-            .project-img { height: 200px; border-right: none; border-bottom: 1px solid #e2e8f0; }
+            .hero { flex-direction: column; text-align: center; padding-top: 8rem; }
+            .profile-img { width: 180px; height: 180px; }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">HAIDAR ALLAM</div>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#expertise">Expertise</a>
-            <a href="#portfolio">Portfolio</a>
+        <div style="font-weight: 700; font-size: 1.2rem;">HAIDAR ALLAM</div>
+        <div class="controls">
+            <select onchange="changeLanguage(this.value)" class="btn-control">
+                <option value="id">🇮🇩 ID</option>
+                <option value="en">🇬🇧 EN</option>
+                <option value="de">🇩🇪 DE</option>
+            </select>
+            <button onclick="toggleTheme()" class="btn-control" id="theme-btn">
+                <i class="fas fa-moon"></i>
+            </button>
         </div>
     </nav>
 
     <header class="hero">
-        <p style="text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.1em; font-weight: 600; color: var(--accent);">Data Analyst Portfolio</p>
-        <h1>Analyzing data.<br>Solving problems.<br>Driving decisions.</h1>
-        <p>Spesialisasi dalam pengolahan data statistik, visualisasi bisnis, dan manajemen database. Membantu perusahaan mengubah data mentah menjadi strategi yang profitabel.</p>
-        <div style="margin-top: 2rem;">
-            <a href="#portfolio" class="btn">Lihat Proyek Data</a>
+        <img src="profile.jpg" alt="Haidar Allam" class="profile-img" onerror="this.src='https://via.placeholder.com/250?text=Photo+Ready'">
+        <div class="hero-text">
+            <h1 id="hero-title">Data Analyst.</h1>
+            <p id="hero-desc">Spesialisasi dalam pengolahan data statistik, visualisasi bisnis, dan manajemen database untuk mendukung keputusan strategis.</p>
+            <div style="display: flex; gap: 1rem;">
+                <span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Tableau</span>
+            </div>
         </div>
     </header>
 
-    <section id="expertise">
-        <h2 class="section-title">Technical Expertise</h2>
-        <div class="skills-grid">
-            
-            <div class="skill-card">
-                <h3><i class="fas fa-database"></i> Data Processing & SQL</h3>
-                <ul class="skill-list">
-                    <li>SQL (PostgreSQL) <span>Intermediate</span></li>
-                    <li>Data Cleaning <span>Advanced</span></li>
-                    <li>Database Management <span>Intermediate</span></li>
-                </ul>
+    <section id="projects">
+        <h2 style="margin-bottom: 2rem;" id="proj-header">Proyek Analisis</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 id="p1-title">Inventory Analysis</h3>
+                <p id="p1-desc" style="color: var(--text-sec);">Optimasi stok retail menggunakan SQL dan analisis statistik.</p>
             </div>
-
-            <div class="skill-card">
-                <h3><i class="fas fa-chart-bar"></i> Visualization & BI</h3>
-                <ul class="skill-list">
-                    <li>Microsoft Excel <span>Expert</span></li>
-                    <li>Power BI / Tableau <span>Intermediate</span></li>
-                    <li>Dashboarding <span>Advanced</span></li>
-                </ul>
-            </div>
-
-            <div class="skill-card">
-                <h3><i class="fas fa-globe"></i> Languages</h3>
-                <ul class="skill-list">
-                    <li>English <span>Professional</span></li>
-                    <li>German (Deutsch) <span>Learning</span></li>
-                    <li>French (Français) <span>Learning</span></li>
-                </ul>
+            <div class="card">
+                <h3 id="p2-title">Sales Dashboard</h3>
+                <p id="p2-desc" style="color: var(--text-sec);">Visualisasi performa penjualan tahunan menggunakan Advanced Excel.</p>
             </div>
         </div>
     </section>
 
-    <section id="portfolio">
-        <h2 class="section-title">Selected Data Projects</h2>
+    <script>
+        // DARK MODE LOGIC
+        function toggleTheme() {
+            const body = document.documentElement;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            document.getElementById('theme-btn').innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        }
 
-        <article class="project-card">
-            <div class="project-img">Image Placeholder</div>
-            <div class="project-content">
-                <div class="project-meta">SQL & Database Management</div>
-                <h3 class="project-title">Retail Inventory Analysis</h3>
-                <p class="project-desc">
-                    Menggunakan SQL untuk menganalisis database retail yang besar. Melakukan query kompleks (JOINs, CTEs, Window Functions) untuk mengidentifikasi produk dengan perputaran lambat (slow-moving) dan mengoptimalkan stok gudang.
-                </p>
-                <div class="tech-stack">
-                    <span class="tech-tag">SQL</span>
-                    <span class="tech-tag">PostgreSQL</span>
-                    <span class="tech-tag">Data Warehousing</span>
-                </div>
-                <a href="#" style="text-decoration: none; color: var(--accent); font-weight: 600;">Lihat Query SQL &rarr;</a>
-            </div>
-        </article>
+        // LANGUAGE LOGIC
+        const translations = {
+            id: {
+                heroTitle: "Data Analyst.",
+                heroDesc: "Spesialisasi dalam pengolahan data statistik, visualisasi bisnis, dan manajemen database untuk mendukung keputusan strategis.",
+                projHeader: "Proyek Analisis",
+                p1Title: "Analisis Inventaris",
+                p1Desc: "Optimasi stok retail menggunakan SQL dan analisis statistik.",
+                p2Title: "Dashboard Penjualan",
+                p2Desc: "Visualisasi performa penjualan tahunan menggunakan Advanced Excel."
+            },
+            en: {
+                heroTitle: "Data Analyst.",
+                heroDesc: "Specializing in statistical data processing, business visualization, and database management to support strategic decisions.",
+                projHeader: "Selected Projects",
+                p1Title: "Inventory Analysis",
+                p1Desc: "Retail stock optimization using SQL and statistical analysis.",
+                p2Title: "Sales Dashboard",
+                p2Desc: "Yearly sales performance visualization using Advanced Excel."
+            },
+            de: {
+                heroTitle: "Datenanalyst.",
+                heroDesc: "Spezialisiert auf statistische Datenverarbeitung, Geschäftsvisualisierung und Datenbankmanagement zur Unterstützung strategischer Entscheidungen.",
+                projHeader: "Ausgewählte Projekte",
+                p1Title: "Inventaranalyse",
+                p1Desc: "Einzelhandelsbestandsoptimierung mit SQL und statistischer Analyse.",
+                p2Title: "Verkaufs-Dashboard",
+                p2Desc: "Visualisierung der jährlichen Verkaufsleistung mit Advanced Excel."
+            }
+        };
 
-        <article class="project-card">
-            <div class="project-img">Image Placeholder</div>
-            <div class="project-content">
-                <div class="project-meta">Business Intelligence</div>
-                <h3 class="project-title">Sales Performance Dashboard</h3>
-                <p class="project-desc">
-                    Membangun dashboard interaktif end-to-end menggunakan Microsoft Excel. Fitur meliputi pembersihan data otomatis dengan Power Query, analisis tren musiman, dan forecasting penjualan untuk kuartal berikutnya.
-                </p>
-                <div class="tech-stack">
-                    <span class="tech-tag">Advanced Excel</span>
-                    <span class="tech-tag">Power Query</span>
-                    <span class="tech-tag">Forecasting</span>
-                </div>
-                <a href="#" style="text-decoration: none; color: var(--accent); font-weight: 600;">Download Workbook &rarr;</a>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-img">Image Placeholder</div>
-            <div class="project-content">
-                <div class="project-meta">Data Learning Tool</div>
-                <h3 class="project-title">Analyst Flashcard Web App</h3>
-                <p class="project-desc">
-                    Mengembangkan aplikasi web berbasis flashcard untuk standarisasi terminologi data dan statistik. Dirancang untuk membantu pemahaman konsep fundamental data analysis secara cepat dan terstruktur.
-                </p>
-                <div class="tech-stack">
-                    <span class="tech-tag">Web Tech</span>
-                    <span class="tech-tag">Data Concepts</span>
-                    <span class="tech-tag">EdTech</span>
-                </div>
-                <a href="#" style="text-decoration: none; color: var(--accent); font-weight: 600;">Lihat Website &rarr;</a>
-            </div>
-        </article>
-
-    </section>
-
-    <footer>
-        <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Let's work together.</h2>
-        <p style="color: var(--secondary); margin-bottom: 2rem;">Tertarik mendiskusikan data dan peluang kerja sama?</p>
-        <a href="mailto:emailanda@example.com" style="color: var(--primary); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent);">Hubungi Saya</a>
-        <div style="margin-top: 3rem; font-size: 0.8rem; color: #cbd5e1;">&copy; 2026 Haidar Allam.</div>
-    </footer>
-
+        function changeLanguage(lang) {
+            const t = translations[lang];
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-desc').innerText = t.heroDesc;
+            document.getElementById('proj-header').innerText = t.projHeader;
+            document.getElementById('p1-title').innerText = t.p1Title;
+            document.getElementById('p1-desc').innerText = t.p1Desc;
+            document.getElementById('p2-title').innerText = t.p2Title;
+            document.getElementById('p2-desc').innerText = t.p2Desc;
+        }
+    </script>
 </body>
 </html>
